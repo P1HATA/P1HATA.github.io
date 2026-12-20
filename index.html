@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Шпаргалка по физике</title>
+  <title>Справочник формул по физике</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -15,9 +15,7 @@
       --border: #e2e8f0;
       --formula-bg: #f1f5f9;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
@@ -25,33 +23,11 @@
       line-height: 1.5;
       padding: 2rem 1rem;
     }
-
-    .container {
-      max-width: 1050px;
-      margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-
-    h1 {
-      font-size: 2rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .subtitle {
-      color: var(--muted);
-    }
-
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-
+    .container { max-width: 1050px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 2rem; }
+    h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); }
+    .controls { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
     .search-input {
       width: 100%;
       padding: 0.9rem 1.2rem;
@@ -60,13 +36,8 @@
       border-radius: 10px;
       background: var(--card);
       outline: none;
-      transition: border-color 0.2s;
     }
-
-    .search-input:focus {
-      border-color: var(--primary);
-    }
-
+    .search-input:focus { border-color: var(--primary); }
     .section-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -74,7 +45,6 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 0.85rem;
     }
-
     .section-btn {
       padding: 0.55rem 1.1rem;
       border: 1px solid var(--border);
@@ -84,25 +54,9 @@
       cursor: pointer;
       font-weight: 600;
       font-size: 0.95rem;
-      transition: all 0.2s;
     }
-
-    .section-btn:hover {
-      border-color: var(--primary);
-    }
-
-    .section-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .topic-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
+    .section-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .topic-filters { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .topic-btn {
       padding: 0.4rem 0.9rem;
       background: var(--card);
@@ -111,27 +65,18 @@
       cursor: pointer;
       font-size: 0.85rem;
       border: 1px solid var(--border);
-      transition: all 0.2s;
     }
-
-    .topic-btn:hover {
-      color: var(--text);
-      border-color: var(--primary);
-    }
-
     .topic-btn.active {
       background: var(--primary-light);
       color: var(--primary);
       border-color: var(--primary);
       font-weight: 600;
     }
-
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 1.25rem;
     }
-
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -142,14 +87,7 @@
       justify-content: space-between;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
-
-    .tags-row {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.5rem;
-    }
-
+    .tags-row { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
     .tag {
       font-size: 0.72rem;
       font-weight: 600;
@@ -159,17 +97,8 @@
       padding: 0.15rem 0.5rem;
       border-radius: 4px;
     }
-
-    .tag-sub {
-      color: var(--muted);
-      background: var(--formula-bg);
-    }
-
-    .card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.75rem;
-    }
-
+    .tag-sub { color: var(--muted); background: var(--formula-bg); }
+    .card h3 { font-size: 1.1rem; margin-bottom: 0.75rem; }
     .formula-box {
       background: var(--formula-bg);
       padding: 0.85rem;
@@ -181,13 +110,8 @@
       margin-bottom: 0.75rem;
       color: #1e293b;
       cursor: pointer;
-      transition: background 0.2s;
     }
-
-    .formula-box:hover {
-      background: #e2e8f0;
-    }
-
+    .formula-box:hover { background: #e2e8f0; }
     .copy-hint {
       display: block;
       font-family: sans-serif;
@@ -196,18 +120,8 @@
       color: var(--muted);
       margin-top: 0.25rem;
     }
-
-    .desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .empty-state {
-      text-align: center;
-      grid-column: 1 / -1;
-      padding: 3rem;
-      color: var(--muted);
-    }
+    .desc { font-size: 0.88rem; color: var(--muted); }
+    .empty-state { text-align: center; grid-column: 1 / -1; padding: 3rem; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -219,232 +133,123 @@
   </header>
 
   <div class="controls">
-    <input type="text" id="searchInput" class="search-input" placeholder="Поиск по названию, формуле или величине (например: закон Ома, линза, давление)...">
-    
+    <input type="text" id="searchInput" class="search-input" placeholder="Поиск по названию, формуле или величине...">
     <div class="section-tabs" id="sectionContainer">
-      <button class="section-btn active" data-section="all">Все разделы</button>
-      <button class="section-btn" data-section="Механика">Механика</button>
-      <button class="section-btn" data-section="Термодинамика">Термодинамика и МКТ</button>
-      <button class="section-btn" data-section="Электродинамика">Электродинамика</button>
-      <button class="section-btn" data-section="Оптика">Оптика</button>
+      <button class="section-btn active" data-sec="all">Все разделы</button>
+      <button class="section-btn" data-sec="Механика">Механика</button>
+      <button class="section-btn" data-sec="Термодинамика">Термодинамика и МКТ</button>
+      <button class="section-btn" data-sec="Электродинамика">Электродинамика</button>
+      <button class="section-btn" data-sec="Оптика">Оптика</button>
     </div>
-
     <div class="topic-filters" id="topicContainer"></div>
   </div>
 
   <main class="grid" id="cardsGrid"></main>
 </div>
-
 <script>
-  const formulas = [
-    {
-      section: "Механика",
-      topic: "Кинематика",
-      title: "Скорость при равноускоренном движении",
-      formula: "v = v₀ + a·t",
-      description: "v — конечная скорость (м/с), v₀ — начальная скорость, a — ускорение (м/с²), t — время (с)."
-    },
-    {
-      section: "Механика",
-      topic: "Кинематика",
-      title: "Перемещение при равноускоренном движении",
-      formula: "S = v₀·t + (a·t²) / 2",
-      description: "S — путь или перемещение (м). Если тело начинает движение из состояния покоя, v₀ = 0."
-    },
-    {
-      section: "Механика",
-      topic: "Динамика",
-      title: "Второй закон Ньютона",
-      formula: "F = m·a",
-      description: "F — равнодействующая всех сил (Н), m — масса тела (кг), a — ускорение (м/с²)."
-    },
-    {
-      section: "Механика",
-      topic: "Динамика",
-      title: "Закон всемирного тяготения",
-      formula: "F = G · (m₁·m₂) / r²",
-      description: "G ≈ 6.67·10⁻¹¹ Н·м²/кг² — гравитационная постоянная, r — расстояние между центрами масс."
-    },
-    {
-      section: "Механика",
-      topic: "Законы сохранения",
-      title: "Кинетическая и потенциальная энергия",
-      formula: "Eₖ = (m·v²)/2  |  Eₚ = m·g·h",
-      description: "Полная механическая энергия равна их сумме: E = Eₖ + Eₚ (измеряется в Джоулях, Дж)."
-    },
-    {
-      section: "Механика",
-      topic: "Статика",
-      title: "Момент силы",
-      formula: "M = F·d",
-      description: "M — момент силы (Н·м), F — сила, d — плечо силы (расстояние от оси вращения до линии действия силы)."
-    },
-    {
-      section: "Термодинамика",
-      topic: "МКТ",
-      title: "Уравнение Менделеева — Клапейрона",
-      formula: "P·V = ν·R·T",
-      description: "P — давление (Па), V — объем (м³), ν — количество вещества (моль), R ≈ 8.31 Дж/(моль·К), T — температура (К)."
-    },
-    {
-      section: "Термодинамика",
-      topic: "МКТ",
-      title: "Основное уравнение МКТ",
-      formula: "P = (1/3)·m₀·n·v²",
-      description: "m₀ — масса одной молекулы (кг), n — концентрация молекул (м⁻³), v² — средний квадрат скорости."
-    },
-    {
-      section: "Термодинамика",
-      topic: "Тепловые явления",
-      title: "Количество теплоты при нагревании",
-      formula: "Q = c·m·ΔT",
-      description: "c — удельная теплоемкость вещества (Дж/(кг·°C)), m — масса (кг), ΔT — изменение температуры."
-    },
-    {
-      section: "Термодинамика",
-      topic: "Законы термодинамики",
-      title: "Первый закон термодинамики",
-      formula: "Q = ΔU + A",
-      description: "Подведенное к системе тепло Q идет на изменение ее внутренней энергии ΔU и совершение работы A."
-    },
-    {
-      section: "Термодинамика",
-      topic: "Законы термодинамики",
-      title: "КПД теплового двигателя",
-      formula: "η = (Q₁ - Q₂) / Q₁",
-      description: "Q₁ — теплота, полученная от нагревателя, Q₂ — теплота, отданная холодильнику."
-    },
-    {
-      section: "Электродинамика",
-      topic: "Электростатика",
-      title: "Закон Кулона",
-      formula: "F = k · (|q₁|·|q₂|) / r²",
-      description: "k ≈ 9·10⁹ Н·м²/Кл² — коэффициент пропорциональности, q₁ и q₂ — заряды (Кл), r — расстояние (м)."
-    },
-    {
-      section: "Электродинамика",
-      topic: "Постоянный ток",
-      title: "Закон Ома для участка цепи",
-      formula: "I = U / R",
-      description: "I — сила тока (А), U — напряжение (В), R — электрическое сопротивление проводника (Ом)."
-    },
-    {
-      section: "Электродинамика",
-      topic: "Постоянный ток",
-      title: "Закон Джоуля — Ленца",
-      formula: "Q = I²·R·t",
-      description: "Количество теплоты Q (Дж), выделяемое проводником с током за время t (с)."
-    },
-    {
-      section: "Электродинамика",
-      topic: "Магнетизм",
-      title: "Сила Ампера",
-      formula: "Fₐ = I·B·l·sin(α)",
-      description: "B — магнитная индукция (Тл), l — длина проводника (м), α — угол между током и вектором B."
-    },
-    {
-      section: "Оптика",
-      topic: "Геометрическая оптика",
-      title: "Закон преломления света (Снеллиуса)",
-      formula: "n₁·sin(α) = n₂·sin(β)",
-      description: "n₁, n₂ — показатели преломления сред, α — угол падения, β — угол преломления."
-    },
-    {
-      section: "Оптика",
-      topic: "Геометрическая оптика",
-      title: "Формула тонкой линзы",
-      formula: "1/F = 1/d + 1/f",
-      description: "F — фокусное расстояние линзы (м), d — расстояние от предмета до линзы, f — от линзы до изображения."
-    },
-    {
-      section: "Оптика",
-      topic: "Волновая оптика",
-      title: "Энергия фотона",
-      formula: "E = h·ν = (h·c) / λ",
-description: "h ≈ 6.63·10⁻³⁴ Дж·с — постоянная Планка, ν — частота света (Гц), λ — длина волны (м)."
-}
-];
-const grid = document.getElementById("cardsGrid");
-const searchInput = document.getElementById("searchInput");
-const sectionButtons = document.querySelectorAll(".section-btn");
-const topicContainer = document.getElementById("topicContainer");
-let currentSection = "all";
-let currentTopic = "all";
-let searchQuery = "";
-function renderTopicFilters() {
-const relevantFormulas = currentSection === "all"
-? formulas
-: formulas.filter(f => f.section === currentSection);
-const topics = ["all", ...new Set(relevantFormulas.map(f => f.topic))];
-topicContainer.innerHTML = topics.map(topic => <button class="topic-btn ${currentTopic === topic ? "active" : ""}" data-topic="${topic}"> ${topic === "all" ? "Все темы раздела" : topic} </button>).join("");
-document.querySelectorAll(".topic-btn").forEach(btn => {
-btn.addEventListener("click", () => {
-currentTopic = btn.dataset.topic;
-renderTopicFilters();
-renderCards();
-});
-});
-}
-function renderCards() {
-const filtered = formulas.filter(item => {
-const matchesSection = currentSection === "all" || item.section === currentSection;
-const matchesTopic = currentTopic === "all" || item.topic === currentTopic;
-const query = searchQuery.toLowerCase();
-const matchesSearch =
-item.title.toLowerCase().includes(query) ||
-item.formula.toLowerCase().includes(query) ||
-item.description.toLowerCase().includes(query) ||
-item.section.toLowerCase().includes(query) ||
-item.topic.toLowerCase().includes(query);
-return matchesSection && matchesTopic && matchesSearch;
-});
-if (filtered.length === 0) {
-grid.innerHTML = <div class="empty-state">По вашему запросу ничего не найдено. Попробуйте изменить фильтры или запрос.</div>;
-return;
-}
-grid.innerHTML = filtered.map(item => `
+  const items = [
+    { sec: "Механика", top: "Кинематика", title: "Скорость при равноускоренном движении", f: "v = v₀ + a·t", desc: "v — конечная скорость (м/с), v₀ — начальная скорость, a — ускорение (м/с²), t — время (с)." },
+    { sec: "Механика", top: "Кинематика", title: "Перемещение при равноускоренном движении", f: "S = v₀·t + (a·t²) / 2", desc: "S — путь или перемещение (м). Если тело начинает движение из состояния покоя, v₀ = 0." },
+    { sec: "Механика", top: "Динамика", title: "Второй закон Ньютона", f: "F = m·a", desc: "F — равнодействующая всех сил (Н), m — масса тела (кг), a — ускорение (м/с²)." },
+    { sec: "Механика", top: "Динамика", title: "Закон всемирного тяготения", f: "F = G · (m₁·m₂) / r²", desc: "G ≈ 6.67·10⁻¹¹ Н·м²/кг² — гравитационная постоянная, r — расстояние между центрами масс." },
+    { sec: "Механика", top: "Законы сохранения", title: "Кинетическая и потенциальная энергия", f: "Eₖ = (m·v²)/2  |  Eₚ = m·g·h", desc: "Полная механическая энергия равна их сумме: E = Eₖ + Eₚ (измеряется в Джоулях, Дж)." },
+    { sec: "Механика", top: "Статика", title: "Момент силы", f: "M = F·d", desc: "M — момент силы (Н·м), F — сила, d — плечо силы (расстояние от оси вращения до линии действия силы)." },
+    { sec: "Термодинамика", top: "МКТ", title: "Уравнение Менделеева — Клапейрона", f: "P·V = ν·R·T", desc: "P — давление (Па), V — объем (м³), ν — количество вещества (моль), R ≈ 8.31 Дж/(моль·К), T — температура (К)." },
+    { sec: "Термодинамика", top: "МКТ", title: "Основное уравнение МКТ", f: "P = (1/3)·m₀·n·v²", desc: "m₀ — масса одной молекулы (кг), n — концентрация молекул (м⁻³), v² — средний квадрат скорости." },
+    { sec: "Термодинамика", top: "Тепловые явления", title: "Количество теплоты при нагревании", f: "Q = c·m·ΔT", desc: "c — удельная теплоемкость вещества (Дж/(кг·°C)), m — масса (кг), ΔT — изменение температуры." },
+    { sec: "Термодинамика", top: "Законы термодинамики", title: "Первый закон термодинамики", f: "Q = ΔU + A", desc: "Подведенное к системе тепло Q идет на изменение ее внутренней энергии ΔU и совершение работы A." },
+    { sec: "Термодинамика", top: "Законы термодинамики", title: "КПД теплового двигателя", f: "η = (Q₁ - Q₂) / Q₁", desc: "Q₁ — теплота, полученная от нагревателя, Q₂ — теплота, отданная холодильнику." },
+    { sec: "Электродинамика", top: "Электростатика", title: "Закон Кулона", f: "F = k · (|q₁|·|q₂|) / r²", desc: "k ≈ 9·10⁹ Н·м²/Кл² — коэффициент пропорциональности, q₁ и q₂ — заряды (Кл), r — расстояние (м)." },
+    { sec: "Электродинамика", top: "Постоянный ток", title: "Закон Ома для участка цепи", f: "I = U / R", desc: "I — сила тока (А), U — напряжение (В), R — электрическое сопротивление проводника (Ом)." },
+    { sec: "Электродинамика", top: "Постоянный ток", title: "Закон Джоуля — Ленца", f: "Q = I²·R·t", desc: "Количество теплоты Q (Дж), выделяемое проводником с током за время t (с)." },
+    { sec: "Электродинамика", top: "Магнетизм", title: "Сила Ампера", f: "Fₐ = I·B·l·sin(α)", desc: "B — магнитная индукция (Тл), l — длина проводника (м), α — угол между током и вектором B." },
+    { sec: "Оптика", top: "Геометрическая оптика", title: "Закон преломления света (Снеллиуса)", f: "n₁·sin(α) = n₂·sin(β)", desc: "n₁, n₂ — показатели преломления сред, α — угол падения, β — угол преломления." },
+    { sec: "Оптика", top: "Геометрическая оптика", title: "Формула тонкой линзы", f: "1/F = 1/d + 1/f", desc: "F — фокусное расстояние линзы (м), d — расстояние от предмета до линзы, f — от линзы до изображения." },
+    { sec: "Оптика", top: "Волновая оптика", title: "Энергия фотона", f: "E = h·ν = (h·c) / λ", desc: "h ≈ 6.63·10⁻³⁴ Дж·с — постоянная Планка, ν — частота света (Гц), λ — длина волны (м)." }
+  ];
 
+  const grid = document.getElementById("cardsGrid");
+  const searchInput = document.getElementById("searchInput");
+  const secBtns = document.querySelectorAll(".section-btn");
+  const topicContainer = document.getElementById("topicContainer");
 
+  let activeSec = "all";
+  let activeTop = "all";
+  let query = "";
 
-${item.section}
-${item.topic}
+  function makeEl(tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  }
 
-${item.title}
+  function drawTopics() {
+    const list = activeSec === "all" ? items : items.filter(i => i.sec === activeSec);
+    const tops = ["all", ...new Set(list.map(i => i.top))];
+    topicContainer.innerHTML = "";
+    tops.forEach(t => {
+      const b = makeEl("button", "topic-btn" + (activeTop === t ? " active" : ""), t === "all" ? "Все темы раздела" : t);
+      b.onclick = () => { activeTop = t; drawTopics(); drawCards(); };
+      topicContainer.appendChild(b);
+    });
+  }
 
+  function drawCards() {
+    const q = query.toLowerCase();
+    const res = items.filter(i =>
+      (activeSec === "all" || i.sec === activeSec) &&
+      (activeTop === "all" || i.top === activeTop) &&
+      (i.title.toLowerCase().includes(q) || i.f.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q) || i.sec.toLowerCase().includes(q) || i.top.toLowerCase().includes(q))
+    );
 
+    grid.innerHTML = "";
+    if (!res.length) {
+      grid.appendChild(makeEl("div", "empty-state", "По вашему запросу ничего не найдено."));
+      return;
+    }
 
-${item.formula}
-Нажмите, чтобы скопировать
-${item.description}
-`).join("");
-}
-function copyFormula(element, text) {
-navigator.clipboard.writeText(text).then(() => {
-const hint = element.querySelector(".copy-hint");
-const originalText = hint.textContent;
-hint.textContent = "Скопировано!";
-hint.style.color = "#16a34a";
-setTimeout(() => {
-hint.textContent = originalText;
-hint.style.color = "";
-}, 1500);
-});
-}
-searchInput.addEventListener("input", (e) => {
-searchQuery = e.target.value;
-renderCards();
-});
-sectionButtons.forEach(btn => {
-btn.addEventListener("click", () => {
-sectionButtons.forEach(b => b.classList.remove("active"));
-btn.classList.add("active");
-currentSection = btn.dataset.section;
-currentTopic = "all";
-renderTopicFilters();
-renderCards();
-});
-});
-renderTopicFilters();
-renderCards();
+    res.forEach(i => {
+      const card = makeEl("article", "card");
+      const topPart = makeEl("div");
+      const tags = makeEl("div", "tags-row");
+      tags.append(makeEl("span", "tag", i.sec), makeEl("span", "tag tag-sub", i.top));
+      topPart.append(tags, makeEl("h3", "", i.title));
 
-<FollowUp>
+      const botPart = makeEl("div");
+      const box = makeEl("div", "formula-box", i.f);
+      const hint = makeEl("span", "copy-hint", "Нажмите, чтобы скопировать");
+      box.appendChild(hint);
+
+      box.onclick = () => {
+        navigator.clipboard.writeText(i.f).then(() => {
+          hint.textContent = "Скопировано!";
+          hint.style.color = "#16a34a";
+          setTimeout(() => { hint.textContent = "Нажмите, чтобы скопировать"; hint.style.color = ""; }, 1500);
+        });
+      };
+
+      botPart.append(box, makeEl("p", "desc", i.desc));
+      card.append(topPart, botPart);
+      grid.appendChild(card);
+    });
+  }
+
+  searchInput.oninput = e => { query = e.target.value; drawCards(); };
+
+  secBtns.forEach(btn => {
+    btn.onclick = () => {
+      secBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeSec = btn.dataset.sec;
+      activeTop = "all";
+      drawTopics();
+      drawCards();
+    };
+  });
+
+  drawTopics();
+  drawCards();
+</script>
+</body>
+</html>
