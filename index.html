@@ -16,6 +16,7 @@
       --formula-bg: #f1f5f9;
       --shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
       --star: #f59e0b;
+      --success: #16a34a;
     }
 
     body.dark {
@@ -28,6 +29,7 @@
       --border: #334155;
       --formula-bg: #0f172a;
       --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --success: #22c55e;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -42,12 +44,7 @@
     }
 
     .container { max-width: 1050px; margin: 0 auto; }
-
-    .top-bar {
-      display: flex;
-      justify-content: flex-end;
-      margin-bottom: 0.5rem;
-    }
+    .top-bar { display: flex; justify-content: flex-end; margin-bottom: 0.5rem; }
 
     .theme-btn {
       background: var(--card);
@@ -61,11 +58,9 @@
       display: flex;
       align-items: center;
       gap: 0.4rem;
-      transition: transform 0.15s, border-color 0.2s;
     }
 
-    .theme-btn:hover { border-color: var(--primary); transform: scale(1.03); }
-
+    .theme-btn:hover { border-color: var(--primary); }
     header { text-align: center; margin-bottom: 2rem; }
 
     h1 {
@@ -89,7 +84,6 @@
       color: var(--text);
       outline: none;
       box-shadow: var(--shadow);
-      transition: border-color 0.2s;
     }
 
     .search-input:focus { border-color: var(--primary); }
@@ -111,13 +105,11 @@
       cursor: pointer;
       font-weight: 600;
       font-size: 0.92rem;
-      transition: all 0.2s;
     }
 
     .section-btn:hover { border-color: var(--primary); }
     .section-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .section-btn.fav-tab.active { background: var(--star); border-color: var(--star); color: #fff; }
-
     .topic-filters { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
     .topic-btn {
@@ -128,7 +120,6 @@
       cursor: pointer;
       font-size: 0.85rem;
       border: 1px solid var(--border);
-      transition: all 0.2s;
     }
 
     .topic-btn.active {
@@ -140,7 +131,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 1.25rem;
     }
 
@@ -156,7 +147,7 @@
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .card:hover { transform: translateY(-4px); border-color: var(--primary); }
+    .card:hover { transform: translateY(-3px); border-color: var(--primary); }
 
     .card-header {
       display: flex;
@@ -187,17 +178,14 @@
       cursor: pointer;
       color: var(--muted);
       line-height: 1;
-      transition: transform 0.15s, color 0.15s;
     }
 
-    .fav-btn:hover { transform: scale(1.2); }
     .fav-btn.saved { color: var(--star); }
-
     .card h3 { font-size: 1.1rem; margin-bottom: 0.8rem; }
 
     .formula-box {
       background: var(--formula-bg);
-      padding: 0.9rem;
+      padding: 0.85rem;
       border-radius: 10px;
       font-family: "Courier New", Courier, monospace;
       font-size: 1.15rem;
@@ -207,7 +195,6 @@
       color: var(--text);
       cursor: pointer;
       border: 1px dashed var(--border);
-      transition: border-color 0.2s;
     }
 
     .formula-box:hover { border-color: var(--primary); }
@@ -221,7 +208,66 @@
       margin-top: 0.25rem;
     }
 
-    .desc { font-size: 0.88rem; color: var(--muted); }
+    .desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.85rem; }
+
+    .calc-toggle {
+      width: 100%;
+      padding: 0.5rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .calc-toggle:hover { border-color: var(--primary); }
+
+    .calc-panel {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.85rem;
+      background: var(--formula-bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .calc-panel.open { display: block; }
+
+    .calc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .calc-row label { color: var(--muted); flex: 1; }
+
+    .calc-row input {
+      width: 110px;
+      padding: 0.35rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.9rem;
+      text-align: right;
+    }
+
+    .calc-res {
+      margin-top: 0.6rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--success);
+      text-align: center;
+    }
+
     .empty-state { text-align: center; grid-column: 1 / -1; padding: 3rem; color: var(--muted); }
   </style>
 </head>
@@ -234,7 +280,7 @@
 
   <header>
     <h1>Справочник формул по физике</h1>
-    <p class="subtitle">Сохраняй важное в избранное и копируй формулы в один клик</p>
+    <p class="subtitle">Копируй формулы, сохраняй в избранное и считай прямо в карточках</p>
   </header>
 
   <div class="controls">
@@ -252,28 +298,94 @@
 
   <main class="grid" id="cardsGrid"></main>
 </div>
+
 <script>
   const items = [
-    { id: 1, sec: "Механика", top: "Кинематика", title: "Скорость при равноускоренном движении", f: "v = v₀ + a·t", desc: "v — конечная скорость (м/с), v₀ — начальная скорость, a — ускорение (м/с²), t — время (с)." },
-    { id: 2, sec: "Механика", top: "Кинематика", title: "Перемещение при равноускоренном движении", f: "S = v₀·t + (a·t²) / 2", desc: "S — путь или перемещение (м). Если тело начинает движение из состояния покоя, v₀ = 0." },
-    { id: 3, sec: "Механика", top: "Динамика", title: "Второй закон Ньютона", f: "F = m·a", desc: "F — равнодействующая всех сил (Н), m — масса тела (кг), a — ускорение (м/с²)." },
-    { id: 4, sec: "Механика", top: "Динамика", title: "Закон всемирного тяготения", f: "F = G · (m₁·m₂) / r²", desc: "G ≈ 6.67·10⁻¹¹ Н·м²/кг² — гравитационная постоянная, r — расстояние между центрами масс." },
-    { id: 5, sec: "Механика", top: "Законы сохранения", title: "Кинетическая и потенциальная энергия", f: "Eₖ = (m·v²)/2  |  Eₚ = m·g·h", desc: "Полная механическая энергия равна их сумме: E = Eₖ + Eₚ (измеряется в Джоулях, Дж)." },
-    { id: 6, sec: "Механика", top: "Статика", title: "Момент силы", f: "M = F·d", desc: "M — момент силы (Н·м), F — сила, d — плечо силы (расстояние от оси вращения до линии действия силы)." },
-    { id: 7, sec: "Термодинамика", top: "МКТ", title: "Уравнение Менделеева — Клапейрона", f: "P·V = ν·R·T", desc: "P — давление (Па), V — объем (м³), ν — количество вещества (моль), R ≈ 8.31 Дж/(моль·К), T — температура (К)." },
-    { id: 8, sec: "Термодинамика", top: "МКТ", title: "Основное уравнение МКТ", f: "P = (1/3)·m₀·n·v²", desc: "m₀ — масса одной молекулы (кг), n — концентрация молекул (м⁻³), v² — средний квадрат скорости." },
-    { id: 9, sec: "Термодинамика", top: "Тепловые явления", title: "Количество теплоты при нагревании", f: "Q = c·m·ΔT", desc: "c — удельная теплоемкость вещества (Дж/(кг·°C)), m — масса (кг), ΔT — изменение температуры." },
-    { id: 10, sec: "Термодинамика", top: "Законы термодинамики", title: "Первый закон термодинамики", f: "Q = ΔU + A", desc: "Подведенное к системе тепло Q идет на изменение ее внутренней энергии ΔU и совершение работы A." },
-    { id: 11, sec: "Термодинамика", top: "Законы термодинамики", title: "КПД теплового двигателя", f: "η = (Q₁ - Q₂) / Q₁", desc: "Q₁ — теплота, полученная от нагревателя, Q₂ — теплота, отданная холодильнику." },
-    { id: 12, sec: "Электродинамика", top: "Электростатика", title: "Закон Кулона", f: "F = k · (|q₁|·|q₂|) / r²", desc: "k ≈ 9·10⁹ Н·м²/Кл² — коэффициент пропорциональности, q₁ и q₂ — заряды (Кл), r — расстояние (м)." },
-    { id: 13, sec: "Электродинамика", top: "Постоянный ток", title: "Закон Ома для участка цепи", f: "I = U / R", desc: "I — сила тока (А), U — напряжение (В), R — электрическое сопротивление проводника (Ом)." },
-    { id: 14, sec: "Электродинамика", top: "Постоянный ток", title: "Закон Джоуля — Ленца", f: "Q = I²·R·t", desc: "Количество теплоты Q (Дж), выделяемое проводником с током за время t (с)." },
-    { id: 15, sec: "Электродинамика", top: "Магнетизм", title: "Сила Ампера", f: "Fₐ = I·B·l·sin(α)", desc: "B — магнитная индукция (Тл), l — длина проводника (м), α — угол между током и вектором B." },
-    { id: 16, sec: "Оптика", top: "Геометрическая оптика", title: "Закон преломления света (Снеллиуса)", f: "n₁·sin(α) = n₂·sin(β)", desc: "n₁, n₂ — показатели преломления сред, α — угол падения, β — угол преломления." },
-    { id: 17, sec: "Оптика", top: "Геометрическая оптика", title: "Формула тонкой линзы", f: "1/F = 1/d + 1/f", desc: "F — фокусное расстояние линзы (м), d — расстояние от предмета до линзы, f — от линзы до изображения." },
-    { id: 18, sec: "Оптика", top: "Волновая оптика", title: "Энергия фотона", f: "E = h·ν = (h·c) / λ", desc: "h ≈ 6.63·10⁻³⁴ Дж·с — постоянная Планка, ν — частота света (Гц), λ — длина волны (м)." }
+    {
+      id: 1, sec: "Механика", top: "Кинематика", title: "Скорость при равноускоренном движении", f: "v = v₀ + a·t",
+      desc: "v — конечная скорость (м/с), v₀ — начальная скорость, a — ускорение (м/с²), t — время (с).",
+      inputs: [{ k: "v0", label: "v₀ (м/с)" }, { k: "a", label: "a (м/с²)" }, { k: "t", label: "t (с)" }],
+      resLabel: "v", unit: "м/с", calc: d => d.v0 + d.a * d.t
+    },
+    {
+      id: 2, sec: "Механика", top: "Кинематика", title: "Перемещение при равноускоренном движении", f: "S = v₀·t + (a·t²) / 2",
+      desc: "S — путь или перемещение (м). Если тело начинает движение из покоя, v₀ = 0.",
+      inputs: [{ k: "v0", label: "v₀ (м/с)" }, { k: "a", label: "a (м/с²)" }, { k: "t", label: "t (с)" }],
+      resLabel: "S", unit: "м", calc: d => d.v0 * d.t + (d.a * d.t * d.t) / 2
+    },
+    {
+      id: 3, sec: "Механика", top: "Динамика", title: "Второй закон Ньютона", f: "F = m·a",
+      desc: "F — равнодействующая всех сил (Н), m — масса тела (кг), a — ускорение (м/с²).",
+      inputs: [{ k: "m", label: "m (кг)" }, { k: "a", label: "a (м/с²)" }],
+      resLabel: "F", unit: "Н", calc: d => d.m * d.a
+    },
+    {
+      id: 4, sec: "Механика", top: "Динамика", title: "Закон всемирного тяготения", f: "F = G · (m₁·m₂) / r²",
+      desc: "G ≈ 6.67·10⁻¹¹ Н·м²/кг² — гравитационная постоянная, r — расстояние между центрами масс.",
+      inputs: [{ k: "m1", label: "m₁ (кг)" }, { k: "m2", label: "m₂ (кг)" }, { k: "r", label: "r (м)" }],
+      resLabel: "F", unit: "Н", calc: d => d.r ? (6.674e-11 * d.m1 * d.m2) / (d.r * d.r) : NaN
+    },
+    {
+      id: 5, sec: "Механика", top: "Законы сохранения", title: "Кинетическая энергия", f: "Eₖ = (m·v²) / 2",
+      desc: "Энергия движущегося тела (Дж). Зависит от массы m (кг) и квадрата скорости v (м/с).",
+      inputs: [{ k: "m", label: "m (кг)" }, { k: "v", label: "v (м/с)" }],
+      resLabel: "Eₖ", unit: "Дж", calc: d => (d.m * d.v * d.v) / 2
+    },
+    {
+      id: 6, sec: "Механика", top: "Статика", title: "Момент силы", f: "M = F·d",
+      desc: "M — момент силы (Н·м), F — сила (Н), d — плечо силы (м).",
+      inputs: [{ k: "f", label: "F (Н)" }, { k: "d", label: "d (м)" }],
+      resLabel: "M", unit: "Н·м", calc: d => d.f * d.d
+    },
+    {
+      id: 7, sec: "Термодинамика", top: "МКТ", title: "Давление идеального газа (Менделеев — Клапейрон)", f: "P = (ν·R·T) / V",
+      desc: "P — давление (Па), V — объем (м³), ν — кол-во вещества (моль), R ≈ 8.31, T — температура (К).",
+      inputs: [{ k: "nu", label: "ν (моль)" }, { k: "t", label: "T (К)" }, { k: "v", label: "V (м³)" }],
+      resLabel: "P", unit: "Па", calc: d => d.v ? (d.nu * 8.314 * d.t) / d.v : NaN
+    },
+    {
+      id: 8, sec: "Термодинамика", top: "Тепловые явления", title: "Количество теплоты при нагревании", f: "Q = c·m·ΔT",
+      desc: "c — удельная теплоемкость (Дж/(кг·°C)), m — масса (кг), ΔT — изменение температуры.",
+      inputs: [{ k: "c", label: "c (Дж/кг·°C)" }, { k: "m", label: "m (кг)" }, { k: "dt", label: "ΔT (°C)" }],
+      resLabel: "Q", unit: "Дж", calc: d => d.c * d.m * d.dt
+    },
+    {
+      id: 9, sec: "Термодинамика", top: "Законы термодинамики", title: "КПД теплового двигателя", f: "η = ((Q₁ - Q₂) / Q₁) · 100%",
+      desc: "Q₁ — теплота от нагревателя (Дж), Q₂ — теплота, отданная холодильнику (Дж).",
+      inputs: [{ k: "q1", label: "Q₁ (Дж)" }, { k: "q2", label: "Q₂ (Дж)" }],
+      resLabel: "η", unit: "%", calc: d => d.q1 ? ((d.q1 - d.q2) / d.q1) * 100 : NaN
+    },
+    {
+      id: 10, sec: "Электродинамика", top: "Электростатика", title: "Закон Кулона", f: "F = k · (|q₁|·|q₂|) / r²",
+      desc: "k ≈ 9·10⁹ Н·м²/Кл², q₁ и q₂ — заряды (Кл), r — расстояние между зарядами (м).",
+      inputs: [{ k: "q1", label: "q₁ (Кл)" }, { k: "q2", label: "q₂ (Кл)" }, { k: "r", label: "r (м)" }],
+      resLabel: "F", unit: "Н", calc: d => d.r ? (8.99e9 * Math.abs(d.q1) * Math.abs(d.q2)) / (d.r * d.r) : NaN
+    },
+    {
+      id: 11, sec: "Электродинамика", top: "Постоянный ток", title: "Закон Ома для участка цепи", f: "I = U / R",
+      desc: "I — сила тока (А), U — напряжение (В), R — сопротивление проводника (Ом).",
+      inputs: [{ k: "u", label: "U (В)" }, { k: "r", label: "R (Ом)" }],
+      resLabel: "I", unit: "А", calc: d => d.r ? d.u / d.r : NaN
+    },
+    {
+      id: 12, sec: "Электродинамика", top: "Постоянный ток", title: "Закон Джоуля — Ленца", f: "Q = I²·R·t",
+      desc: "Количество теплоты Q (Дж), выделяемое проводником с током I (А) за время t (с).",
+      inputs: [{ k: "i", label: "I (А)" }, { k: "r", label: "R (Ом)" }, { k: "t", label: "t (с)" }],
+      resLabel: "Q", unit: "Дж", calc: d => d.i * d.i * d.r * d.t
+    },
+    {
+      id: 13, sec: "Оптика", top: "Геометрическая оптика", title: "Фокусное расстояние тонкой линзы", f: "F = (d·f) / (d + f)",
+      desc: "F — фокусное расстояние (м), d — от предмета до линзы (м), f — от линзы до изображения (м).",
+      inputs: [{ k: "d", label: "d (м)" }, { k: "f", label: "f (м)" }],
+      resLabel: "F", unit: "м", calc: d => (d.d + d.f) ? (d.d * d.f) / (d.d + d.f) : NaN
+    },
+    {
+      id: 14, sec: "Оптика", top: "Волновая оптика", title: "Энергия фотона через частоту", f: "E = h·ν",
+      desc: "h ≈ 6.63·10⁻³⁴ Дж·с — постоянная Планка, ν — частота излучения (Гц).",
+      inputs: [{ k: "nu", label: "ν (Гц)" }],
+      resLabel: "E", unit: "Дж", calc: d => 6.626e-34 * d.nu
+    }
   ];
-
   const grid = document.getElementById("cardsGrid");
   const searchInput = document.getElementById("searchInput");
   const secBtns = document.querySelectorAll(".section-btn");
@@ -304,6 +416,14 @@
     return el;
   }
 
+  function formatNum(num) {
+    if (isNaN(num) || !isFinite(num)) return "—";
+    if (Math.abs(num) !== 0 && (Math.abs(num) < 0.001 || Math.abs(num) >= 1e6)) {
+      return num.toExponential(3);
+    }
+    return Number(num.toFixed(4)).toString();
+  }
+
   function updateFavCounter() {
     favCountEl.textContent = favs.length;
   }
@@ -323,6 +443,47 @@
     });
   }
 
+  function buildCalculator(item) {
+    const wrap = makeEl("div");
+    const toggleBtn = makeEl("button", "calc-toggle", "🧮 Посчитать по формуле");
+    const panel = makeEl("div", "calc-panel");
+    const resLine = makeEl("div", "calc-res", item.resLabel + " = — " + item.unit);
+    const values = {};
+
+    item.inputs.forEach(inp => {
+      const row = makeEl("div", "calc-row");
+      const lbl = makeEl("label", "", inp.label + ":");
+      const field = makeEl("input");
+      field.type = "number";
+      field.step = "any";
+      field.placeholder = "0";
+
+      field.oninput = () => {
+        values[inp.k] = parseFloat(field.value);
+        const allFilled = item.inputs.every(x => !isNaN(values[x.k]));
+        if (!allFilled) {
+          resLine.textContent = item.resLabel + " = — " + item.unit;
+          return;
+        }
+        const ans = item.calc(values);
+        resLine.textContent = item.resLabel + " = " + formatNum(ans) + " " + item.unit;
+      };
+
+      row.append(lbl, field);
+      panel.appendChild(row);
+    });
+
+    panel.appendChild(resLine);
+
+    toggleBtn.onclick = () => {
+      const isOpen = panel.classList.toggle("open");
+      toggleBtn.textContent = isOpen ? "▲ Скрыть калькулятор" : "🧮 Посчитать по формуле";
+    };
+
+    wrap.append(toggleBtn, panel);
+    return wrap;
+  }
+
   function drawCards() {
     const q = query.toLowerCase();
     const res = items.filter(i => {
@@ -334,7 +495,7 @@
 
     grid.innerHTML = "";
     if (!res.length) {
-      const msg = activeSec === "fav" ? "В избранном пока пусто. Нажми на ★ в углу карточки, чтобы сохранить формулу." : "По вашему запросу ничего не найдено.";
+      const msg = activeSec === "fav" ? "В избранном пока пусто. Нажми на ★ в углу карточки." : "По вашему запросу ничего не найдено.";
       grid.appendChild(makeEl("div", "empty-state", msg));
       return;
     }
@@ -348,13 +509,8 @@
 
       const isSaved = favs.includes(i.id);
       const starBtn = makeEl("button", "fav-btn" + (isSaved ? " saved" : ""), isSaved ? "★" : "☆");
-      starBtn.title = "Добавить в избранное";
       starBtn.onclick = () => {
-        if (favs.includes(i.id)) {
-          favs = favs.filter(id => id !== i.id);
-        } else {
-          favs.push(i.id);
-        }
+        favs = favs.includes(i.id) ? favs.filter(id => id !== i.id) : [...favs, i.id];
         localStorage.setItem("phys_favs", JSON.stringify(favs));
         updateFavCounter();
         drawCards();
@@ -371,12 +527,12 @@
       box.onclick = () => {
         navigator.clipboard.writeText(i.f).then(() => {
           hint.textContent = "Скопировано!";
-          hint.style.color = "#16a34a";
+          hint.style.color = "var(--success)";
           setTimeout(() => { hint.textContent = "Нажмите, чтобы скопировать"; hint.style.color = ""; }, 1500);
         });
       };
 
-      botPart.append(box, makeEl("p", "desc", i.desc));
+      botPart.append(box, makeEl("p", "desc", i.desc), buildCalculator(i));
       card.append(topPart, botPart);
       grid.appendChild(card);
     });
@@ -401,4 +557,3 @@
 </script>
 </body>
 </html>
-
