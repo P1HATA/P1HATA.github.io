@@ -55,9 +55,6 @@
       cursor: pointer;
       font-size: 0.85rem;
       font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
     }
 
     .theme-btn:hover { border-color: var(--primary); }
@@ -220,7 +217,6 @@
       font-weight: 600;
       font-size: 0.85rem;
       cursor: pointer;
-      transition: all 0.2s;
     }
 
     .calc-toggle:hover { border-color: var(--primary); }
@@ -272,17 +268,14 @@
   </style>
 </head>
 <body>
-
 <div class="container">
   <div class="top-bar">
     <button class="theme-btn" id="themeToggle">🌙 Тёмная тема</button>
   </div>
-
   <header>
     <h1>Справочник формул по физике</h1>
     <p class="subtitle">Копируй формулы, сохраняй в избранное и считай прямо в карточках</p>
   </header>
-
   <div class="controls">
     <input type="text" id="searchInput" class="search-input" placeholder="Поиск по названию, формуле или величине...">
     <div class="section-tabs" id="sectionContainer">
@@ -295,96 +288,24 @@
     </div>
     <div class="topic-filters" id="topicContainer"></div>
   </div>
-
   <main class="grid" id="cardsGrid"></main>
 </div>
-
 <script>
   const items = [
-    {
-      id: 1, sec: "Механика", top: "Кинематика", title: "Скорость при равноускоренном движении", f: "v = v₀ + a·t",
-      desc: "v — конечная скорость (м/с), v₀ — начальная скорость, a — ускорение (м/с²), t — время (с).",
-      inputs: [{ k: "v0", label: "v₀ (м/с)" }, { k: "a", label: "a (м/с²)" }, { k: "t", label: "t (с)" }],
-      resLabel: "v", unit: "м/с", calc: d => d.v0 + d.a * d.t
-    },
-    {
-      id: 2, sec: "Механика", top: "Кинематика", title: "Перемещение при равноускоренном движении", f: "S = v₀·t + (a·t²) / 2",
-      desc: "S — путь или перемещение (м). Если тело начинает движение из покоя, v₀ = 0.",
-      inputs: [{ k: "v0", label: "v₀ (м/с)" }, { k: "a", label: "a (м/с²)" }, { k: "t", label: "t (с)" }],
-      resLabel: "S", unit: "м", calc: d => d.v0 * d.t + (d.a * d.t * d.t) / 2
-    },
-    {
-      id: 3, sec: "Механика", top: "Динамика", title: "Второй закон Ньютона", f: "F = m·a",
-      desc: "F — равнодействующая всех сил (Н), m — масса тела (кг), a — ускорение (м/с²).",
-      inputs: [{ k: "m", label: "m (кг)" }, { k: "a", label: "a (м/с²)" }],
-      resLabel: "F", unit: "Н", calc: d => d.m * d.a
-    },
-    {
-      id: 4, sec: "Механика", top: "Динамика", title: "Закон всемирного тяготения", f: "F = G · (m₁·m₂) / r²",
-      desc: "G ≈ 6.67·10⁻¹¹ Н·м²/кг² — гравитационная постоянная, r — расстояние между центрами масс.",
-      inputs: [{ k: "m1", label: "m₁ (кг)" }, { k: "m2", label: "m₂ (кг)" }, { k: "r", label: "r (м)" }],
-      resLabel: "F", unit: "Н", calc: d => d.r ? (6.674e-11 * d.m1 * d.m2) / (d.r * d.r) : NaN
-    },
-    {
-      id: 5, sec: "Механика", top: "Законы сохранения", title: "Кинетическая энергия", f: "Eₖ = (m·v²) / 2",
-      desc: "Энергия движущегося тела (Дж). Зависит от массы m (кг) и квадрата скорости v (м/с).",
-      inputs: [{ k: "m", label: "m (кг)" }, { k: "v", label: "v (м/с)" }],
-      resLabel: "Eₖ", unit: "Дж", calc: d => (d.m * d.v * d.v) / 2
-    },
-    {
-      id: 6, sec: "Механика", top: "Статика", title: "Момент силы", f: "M = F·d",
-      desc: "M — момент силы (Н·м), F — сила (Н), d — плечо силы (м).",
-      inputs: [{ k: "f", label: "F (Н)" }, { k: "d", label: "d (м)" }],
-      resLabel: "M", unit: "Н·м", calc: d => d.f * d.d
-    },
-    {
-      id: 7, sec: "Термодинамика", top: "МКТ", title: "Давление идеального газа (Менделеев — Клапейрон)", f: "P = (ν·R·T) / V",
-      desc: "P — давление (Па), V — объем (м³), ν — кол-во вещества (моль), R ≈ 8.31, T — температура (К).",
-      inputs: [{ k: "nu", label: "ν (моль)" }, { k: "t", label: "T (К)" }, { k: "v", label: "V (м³)" }],
-      resLabel: "P", unit: "Па", calc: d => d.v ? (d.nu * 8.314 * d.t) / d.v : NaN
-    },
-    {
-      id: 8, sec: "Термодинамика", top: "Тепловые явления", title: "Количество теплоты при нагревании", f: "Q = c·m·ΔT",
-      desc: "c — удельная теплоемкость (Дж/(кг·°C)), m — масса (кг), ΔT — изменение температуры.",
-      inputs: [{ k: "c", label: "c (Дж/кг·°C)" }, { k: "m", label: "m (кг)" }, { k: "dt", label: "ΔT (°C)" }],
-      resLabel: "Q", unit: "Дж", calc: d => d.c * d.m * d.dt
-    },
-    {
-      id: 9, sec: "Термодинамика", top: "Законы термодинамики", title: "КПД теплового двигателя", f: "η = ((Q₁ - Q₂) / Q₁) · 100%",
-      desc: "Q₁ — теплота от нагревателя (Дж), Q₂ — теплота, отданная холодильнику (Дж).",
-      inputs: [{ k: "q1", label: "Q₁ (Дж)" }, { k: "q2", label: "Q₂ (Дж)" }],
-      resLabel: "η", unit: "%", calc: d => d.q1 ? ((d.q1 - d.q2) / d.q1) * 100 : NaN
-    },
-    {
-      id: 10, sec: "Электродинамика", top: "Электростатика", title: "Закон Кулона", f: "F = k · (|q₁|·|q₂|) / r²",
-      desc: "k ≈ 9·10⁹ Н·м²/Кл², q₁ и q₂ — заряды (Кл), r — расстояние между зарядами (м).",
-      inputs: [{ k: "q1", label: "q₁ (Кл)" }, { k: "q2", label: "q₂ (Кл)" }, { k: "r", label: "r (м)" }],
-      resLabel: "F", unit: "Н", calc: d => d.r ? (8.99e9 * Math.abs(d.q1) * Math.abs(d.q2)) / (d.r * d.r) : NaN
-    },
-    {
-      id: 11, sec: "Электродинамика", top: "Постоянный ток", title: "Закон Ома для участка цепи", f: "I = U / R",
-      desc: "I — сила тока (А), U — напряжение (В), R — сопротивление проводника (Ом).",
-      inputs: [{ k: "u", label: "U (В)" }, { k: "r", label: "R (Ом)" }],
-      resLabel: "I", unit: "А", calc: d => d.r ? d.u / d.r : NaN
-    },
-    {
-      id: 12, sec: "Электродинамика", top: "Постоянный ток", title: "Закон Джоуля — Ленца", f: "Q = I²·R·t",
-      desc: "Количество теплоты Q (Дж), выделяемое проводником с током I (А) за время t (с).",
-      inputs: [{ k: "i", label: "I (А)" }, { k: "r", label: "R (Ом)" }, { k: "t", label: "t (с)" }],
-      resLabel: "Q", unit: "Дж", calc: d => d.i * d.i * d.r * d.t
-    },
-    {
-      id: 13, sec: "Оптика", top: "Геометрическая оптика", title: "Фокусное расстояние тонкой линзы", f: "F = (d·f) / (d + f)",
-      desc: "F — фокусное расстояние (м), d — от предмета до линзы (м), f — от линзы до изображения (м).",
-      inputs: [{ k: "d", label: "d (м)" }, { k: "f", label: "f (м)" }],
-      resLabel: "F", unit: "м", calc: d => (d.d + d.f) ? (d.d * d.f) / (d.d + d.f) : NaN
-    },
-    {
-      id: 14, sec: "Оптика", top: "Волновая оптика", title: "Энергия фотона через частоту", f: "E = h·ν",
-      desc: "h ≈ 6.63·10⁻³⁴ Дж·с — постоянная Планка, ν — частота излучения (Гц).",
-      inputs: [{ k: "nu", label: "ν (Гц)" }],
-      resLabel: "E", unit: "Дж", calc: d => 6.626e-34 * d.nu
-    }
+    { id: 1, sec: "Механика", top: "Кинематика", title: "Скорость при равноускоренном движении", f: "v = v₀ + a·t", desc: "v — конечная скорость (м/с), v₀ — начальная скорость, a — ускорение (м/с²), t — время (с).", inputs: [{ k: "v0", label: "v₀ (м/с)" }, { k: "a", label: "a (м/с²)" }, { k: "t", label: "t (с)" }], resLabel: "v", unit: "м/с", calc: d => d.v0 + d.a * d.t },
+    { id: 2, sec: "Механика", top: "Кинематика", title: "Перемещение при равноускоренном движении", f: "S = v₀·t + (a·t²) / 2", desc: "S — путь или перемещение (м). Если тело начинает движение из покоя, v₀ = 0.", inputs: [{ k: "v0", label: "v₀ (м/с)" }, { k: "a", label: "a (м/с²)" }, { k: "t", label: "t (с)" }], resLabel: "S", unit: "м", calc: d => d.v0 * d.t + (d.a * d.t * d.t) / 2 },
+    { id: 3, sec: "Механика", top: "Динамика", title: "Второй закон Ньютона", f: "F = m·a", desc: "F — равнодействующая всех сил (Н), m — масса тела (кг), a — ускорение (м/с²).", inputs: [{ k: "m", label: "m (кг)" }, { k: "a", label: "a (м/с²)" }], resLabel: "F", unit: "Н", calc: d => d.m * d.a },
+    { id: 4, sec: "Механика", top: "Динамика", title: "Закон всемирного тяготения", f: "F = G · (m₁·m₂) / r²", desc: "G ≈ 6.67·10⁻¹¹ Н·м²/кг² — гравитационная постоянная, r — расстояние между центрами масс.", inputs: [{ k: "m1", label: "m₁ (кг)" }, { k: "m2", label: "m₂ (кг)" }, { k: "r", label: "r (м)" }], resLabel: "F", unit: "Н", calc: d => d.r ? (6.674e-11 * d.m1 * d.m2) / (d.r * d.r) : NaN },
+    { id: 5, sec: "Механика", top: "Законы сохранения", title: "Кинетическая энергия", f: "Eₖ = (m·v²) / 2", desc: "Энергия движущегося тела (Дж). Зависит от массы m (кг) и квадрата скорости v (м/с).", inputs: [{ k: "m", label: "m (кг)" }, { k: "v", label: "v (м/с)" }], resLabel: "Eₖ", unit: "Дж", calc: d => (d.m * d.v * d.v) / 2 },
+    { id: 6, sec: "Механика", top: "Статика", title: "Момент силы", f: "M = F·d", desc: "M — момент силы (Н·м), F — сила (Н), d — плечо силы (м).", inputs: [{ k: "f", label: "F (Н)" }, { k: "d", label: "d (м)" }], resLabel: "M", unit: "Н·м", calc: d => d.f * d.d },
+    { id: 7, sec: "Термодинамика", top: "МКТ", title: "Давление идеального газа (Менделеев — Клапейрон)", f: "P = (ν·R·T) / V", desc: "P — давление (Па), V — объем (м³), ν — кол-во вещества (моль), R ≈ 8.31, T — температура (К).", inputs: [{ k: "nu", label: "ν (моль)" }, { k: "t", label: "T (К)" }, { k: "v", label: "V (м³)" }], resLabel: "P", unit: "Па", calc: d => d.v ? (d.nu * 8.314 * d.t) / d.v : NaN },
+    { id: 8, sec: "Термодинамика", top: "Тепловые явления", title: "Количество теплоты при нагревании", f: "Q = c·m·ΔT", desc: "c — удельная теплоемкость (Дж/(кг·°C)), m — масса (кг), ΔT — изменение температуры.", inputs: [{ k: "c", label: "c (Дж/кг·°C)" }, { k: "m", label: "m (кг)" }, { k: "dt", label: "ΔT (°C)" }], resLabel: "Q", unit: "Дж", calc: d => d.c * d.m * d.dt },
+    { id: 9, sec: "Термодинамика", top: "Законы термодинамики", title: "КПД теплового двигателя", f: "η = ((Q₁ - Q₂) / Q₁) · 100%", desc: "Q₁ — теплота от нагревателя (Дж), Q₂ — теплота, отданная холодильнику (Дж).", inputs: [{ k: "q1", label: "Q₁ (Дж)" }, { k: "q2", label: "Q₂ (Дж)" }], resLabel: "η", unit: "%", calc: d => d.q1 ? ((d.q1 - d.q2) / d.q1) * 100 : NaN },
+    { id: 10, sec: "Электродинамика", top: "Электростатика", title: "Закон Кулона", f: "F = k · (|q₁|·|q₂|) / r²", desc: "k ≈ 9·10⁹ Н·м²/Кл², q₁ и q₂ — заряды (Кл), r — расстояние между зарядами (м).", inputs: [{ k: "q1", label: "q₁ (Кл)" }, { k: "q2", label: "q₂ (Кл)" }, { k: "r", label: "r (м)" }], resLabel: "F", unit: "Н", calc: d => d.r ? (8.99e9 * Math.abs(d.q1) * Math.abs(d.q2)) / (d.r * d.r) : NaN },
+    { id: 11, sec: "Электродинамика", top: "Постоянный ток", title: "Закон Ома для участка цепи", f: "I = U / R", desc: "I — сила тока (А), U — напряжение (В), R — сопротивление проводника (Ом).", inputs: [{ k: "u", label: "U (В)" }, { k: "r", label: "R (Ом)" }], resLabel: "I", unit: "А", calc: d => d.r ? d.u / d.r : NaN },
+    { id: 12, sec: "Электродинамика", top: "Постоянный ток", title: "Закон Джоуля — Ленца", f: "Q = I²·R·t", desc: "Количество теплоты Q (Дж), выделяемое проводником с током I (А) за время t (с).", inputs: [{ k: "i", label: "I (А)" }, { k: "r", label: "R (Ом)" }, { k: "t", label: "t (с)" }], resLabel: "Q", unit: "Дж", calc: d => d.i * d.i * d.r * d.t },
+    { id: 13, sec: "Оптика", top: "Геометрическая оптика", title: "Фокусное расстояние тонкой линзы", f: "F = (d·f) / (d + f)", desc: "F — фокусное расстояние (м), d — от предмета до линзы (м), f — от линзы до изображения (м).", inputs: [{ k: "d", label: "d (м)" }, { k: "f", label: "f (м)" }], resLabel: "F", unit: "м", calc: d => (d.d + d.f) ? (d.d * d.f) / (d.d + d.f) : NaN },
+    { id: 14, sec: "Оптика", top: "Волновая оптика", title: "Энергия фотона через частоту", f: "E = h·ν", desc: "h ≈ 6.63·10⁻³⁴ Дж·с — постоянная Планка, ν — частота излучения (Гц).", inputs: [{ k: "nu", label: "ν (Гц)" }], resLabel: "E", unit: "Дж", calc: d => 6.626e-34 * d.nu }
   ];
   const grid = document.getElementById("cardsGrid");
   const searchInput = document.getElementById("searchInput");
@@ -429,10 +350,7 @@
   }
 
   function drawTopics() {
-    if (activeSec === "fav") {
-      topicContainer.innerHTML = "";
-      return;
-    }
+    if (activeSec === "fav") { topicContainer.innerHTML = ""; return; }
     const list = activeSec === "all" ? items : items.filter(i => i.sec === activeSec);
     const tops = ["all", ...new Set(list.map(i => i.top))];
     topicContainer.innerHTML = "";
@@ -461,10 +379,7 @@
       field.oninput = () => {
         values[inp.k] = parseFloat(field.value);
         const allFilled = item.inputs.every(x => !isNaN(values[x.k]));
-        if (!allFilled) {
-          resLine.textContent = item.resLabel + " = — " + item.unit;
-          return;
-        }
+        if (!allFilled) { resLine.textContent = item.resLabel + " = — " + item.unit; return; }
         const ans = item.calc(values);
         resLine.textContent = item.resLabel + " = " + formatNum(ans) + " " + item.unit;
       };
@@ -474,7 +389,6 @@
     });
 
     panel.appendChild(resLine);
-
     toggleBtn.onclick = () => {
       const isOpen = panel.classList.toggle("open");
       toggleBtn.textContent = isOpen ? "▲ Скрыть калькулятор" : "🧮 Посчитать по формуле";
@@ -539,7 +453,6 @@
   }
 
   searchInput.oninput = e => { query = e.target.value; drawCards(); };
-
   secBtns.forEach(btn => {
     btn.onclick = () => {
       secBtns.forEach(b => b.classList.remove("active"));
